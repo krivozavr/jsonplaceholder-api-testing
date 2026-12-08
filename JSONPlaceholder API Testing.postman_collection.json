@@ -1,0 +1,1066 @@
+{
+  "info": {
+    "_postman_id": "6c10c201-0cec-4245-8229-13904436eeb0",
+    "name": "JSONPlaceholder API Testing",
+    "description": "`Manual REST API testing of JSONPlaceholder endpoints. Includes positive and negative scenarios, HTTP status code validation and response body verification.`",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52387331",
+    "_collection_link": "https://go.postman.co/collection/52387331-6c10c201-0cec-4245-8229-13904436eeb0?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET - Get all posts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an array\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"Response contains 100 posts\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.have.lengthOf(100);",
+              "});",
+              "pm.test(\"First post has required fields\", function () {",
+              "    const response = pm.response.json();",
+              "    const post = response[0];",
+              "",
+              "    pm.expect(post).to.have.property(\"userId\");",
+              "    pm.expect(post).to.have.property(\"id\");",
+              "    pm.expect(post).to.have.property(\"title\");",
+              "    pm.expect(post).to.have.property(\"body\");",
+              "});",
+              "",
+              "pm.test(\"First post fields have correct types\", function () {",
+              "    const response = pm.response.json();",
+              "    const post = response[0];",
+              "",
+              "    pm.expect(post.userId).to.be.a(\"number\");",
+              "    pm.expect(post.id).to.be.a(\"number\");",
+              "    pm.expect(post.title).to.be.a(\"string\");",
+              "    pm.expect(post.body).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Get post by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Post ID is 1\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Response has required fields\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.have.property(\"userId\");",
+              "    pm.expect(response).to.have.property(\"id\");",
+              "    pm.expect(response).to.have.property(\"title\");",
+              "    pm.expect(response).to.have.property(\"body\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Get non-existing post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Response body is an empty object\", function () {",
+              "    pm.expect(pm.response.json()).to.eql({});",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/9999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "9999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Get post with ID 0",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Response body is an empty object\", function () {",
+              "    pm.expect(pm.response.json()).to.eql({});",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "0"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Filter posts by userId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"All posts belong to userId 1\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "",
+              "    response.forEach(function (post) {",
+              "        pm.expect(post.userId).to.eql(1);",
+              "    });",
+              "});",
+              "",
+              "pm.test(\"Response contains 10 posts\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.have.lengthOf(10);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?userId=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Filter posts by userId and ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains exactly one post\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "    pm.expect(response).to.have.lengthOf(1);",
+              "});",
+              "",
+              "pm.test(\"Post has correct userId and id\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response[0].userId).to.eql(1);",
+              "    pm.expect(response[0].id).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?userId=1&id=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "1"
+            },
+            {
+              "key": "id",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Sort posts by ID descending",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains 100 posts\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "    pm.expect(response).to.have.lengthOf(100);",
+              "});",
+              "",
+              "pm.test(\"Posts are sorted by ID descending\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response[0].id).to.eql(100);",
+              "    pm.expect(response[response.length - 1].id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"All post IDs are in descending order\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    for (let i = 0; i < response.length - 1; i++) {",
+              "        pm.expect(response[i].id).to.be.above(response[i + 1].id);",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?_sort=id&_order=desc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "_sort",
+              "value": "id"
+            },
+            {
+              "key": "_order",
+              "value": "desc"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Paginate posts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains exactly 10 posts\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "    pm.expect(response).to.have.lengthOf(10);",
+              "});",
+              "",
+              "pm.test(\"First post ID is 1\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response[0].id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Last post ID is 10\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response[9].id).to.eql(10);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?_start=0&_limit=10",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "_start",
+              "value": "0"
+            },
+            {
+              "key": "_limit",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Create new post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response contains all required fields\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.have.property(\"id\");",
+              "    pm.expect(response).to.have.property(\"title\");",
+              "    pm.expect(response).to.have.property(\"body\");",
+              "    pm.expect(response).to.have.property(\"userId\");",
+              "});",
+              "",
+              "pm.test(\"Response fields have correct values\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.title).to.eql(\"QA API Testing\");",
+              "    pm.expect(response.body).to.eql(\"Test post created using Postman\");",
+              "    pm.expect(response.userId).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Response ID is a number\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.id).to.be.a(\"number\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"QA API Testing\",\n  \"body\": \"Test post created using Postman\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Update post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains all required fields\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.have.property(\"id\");",
+              "    pm.expect(response).to.have.property(\"title\");",
+              "    pm.expect(response).to.have.property(\"body\");",
+              "    pm.expect(response).to.have.property(\"userId\");",
+              "});",
+              "",
+              "pm.test(\"Response fields have correct values\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.id).to.eql(1);",
+              "    pm.expect(response.title).to.eql(\"Updated QA Post\");",
+              "    pm.expect(response.body).to.eql(\"Post updated using PUT request\");",
+              "    pm.expect(response.userId).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"title\": \"Updated QA Post\",\n  \"body\": \"Post updated using PUT request\",\n  \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH - Partially update post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains all required fields\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.have.property(\"id\");",
+              "    pm.expect(response).to.have.property(\"title\");",
+              "    pm.expect(response).to.have.property(\"body\");",
+              "    pm.expect(response).to.have.property(\"userId\");",
+              "});",
+              "",
+              "pm.test(\"Title is updated correctly\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.title).to.eql(\"Partially Updated QA Post\");",
+              "});",
+              "",
+              "pm.test(\"Other fields are preserved\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.id).to.eql(1);",
+              "    pm.expect(response.body).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(response.userId).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Partially Updated QA Post\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - Delete post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body is an empty object\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "    pm.expect(response).to.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Create post with empty body",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Response contains only ID\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.have.all.keys(\"id\");",
+              "});",
+              "",
+              "pm.test(\"Response ID is a number\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.id).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Create post with invalid data types",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Invalid data types are returned unchanged\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.title).to.eql(12345);",
+              "    pm.expect(response.body).to.eql(true);",
+              "    pm.expect(response.userId).to.eql(\"one\");",
+              "});",
+              "",
+              "pm.test(\"Response contains generated ID\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.id).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": 12345,\n    \"body\": true,\n    \"userId\": \"one\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Create post without title",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Title is absent from response\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.not.have.property(\"title\");",
+              "});",
+              "",
+              "pm.test(\"Other fields are returned correctly\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.body).to.eql(\"Post created without title\");",
+              "    pm.expect(response.userId).to.eql(1);",
+              "    pm.expect(response.id).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"body\": \"Post created without title\",\n    \"userId\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Create post without userId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"userId is absent from response\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.not.have.property(\"userId\");",
+              "});",
+              "",
+              "pm.test(\"Other fields are returned correctly\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.title).to.eql(\"Post without userId\");",
+              "    pm.expect(response.body).to.eql(\"Testing post creation without userId\");",
+              "    pm.expect(response.id).to.be.a(\"number\");",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"title\": \"Post without userId\",\n    \"body\": \"Testing post creation without userId\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Filter posts with invalid userId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an empty array\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "    pm.expect(response).to.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?userId=invalid",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "invalid"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Filter posts with negative userId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an empty array\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "    pm.expect(response).to.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?userId=-1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "-1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Filter posts with zero userId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an empty array\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "    pm.expect(response).to.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts?userId=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Filter posts without userId",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains 100 posts\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"array\");",
+              "    pm.expect(response).to.have.lengthOf(100);",
+              "});",
+              "",
+              "pm.test(\"Response contains posts from different users\", function () {",
+              "    const response = pm.response.json();",
+              "    const userIds = [...new Set(response.map(post => post.userId))];",
+              "",
+              "    pm.expect(userIds.length).to.be.above(1);",
+              "});",
+              "",
+              "pm.test(\"Content-Type is JSON\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\"))",
+              "        .to.include(\"application/json\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
