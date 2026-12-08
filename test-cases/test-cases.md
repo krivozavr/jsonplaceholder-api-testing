@@ -6,8 +6,8 @@
 - **Base URL:** https://jsonplaceholder.typicode.com
 - **Инструмент:** Postman
 - **Виды тестирования:** Manual API Testing, Automated API Testing
-- **Количество автоматизированных проверок:** 69
-- **Результат выполнения:** 69 Passed / 0 Failed
+- **Количество автоматизированных проверок:** 71
+- **Результат выполнения:** 71 Passed / 0 Failed
 
 ## Тестовые сценарии
 
