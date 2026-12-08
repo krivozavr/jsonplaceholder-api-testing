@@ -71,7 +71,39 @@
       "response": []
     },
     {
-      "name": "GET - Get post by ID",
+      "name": "GET non-persistent created post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Non-persistent created post returns 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "    pm.expect(pm.response.json()).to.deep.equal({});",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/posts/{{createdPostId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "posts",
+            "{{createdPostId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET post by ID",
       "event": [
         {
           "listen": "test",
@@ -82,15 +114,13 @@
               "    pm.response.to.have.status(200);",
               "});",
               "",
-              "pm.test(\"Post ID is 1\", function () {",
-              "    const response = pm.response.json();",
+              "const response = pm.response.json();",
               "",
+              "pm.test(\"Post ID is 1\", function () {",
               "    pm.expect(response.id).to.eql(1);",
               "});",
               "",
               "pm.test(\"Response has required fields\", function () {",
-              "    const response = pm.response.json();",
-              "",
               "    pm.expect(response).to.have.property(\"userId\");",
               "    pm.expect(response).to.have.property(\"id\");",
               "    pm.expect(response).to.have.property(\"title\");",
@@ -442,10 +472,18 @@
               "    pm.expect(response.userId).to.eql(1);",
               "});",
               "",
-              "pm.test(\"Response ID is a number\", function () {",
-              "    const response = pm.response.json();",
+              "const response = pm.response.json();",
               "",
+              "pm.test(\"Response contains generated ID\", function () {",
+              "    pm.expect(response).to.have.property(\"id\");",
               "    pm.expect(response.id).to.be.a(\"number\");",
+              "    pm.expect(response.id).to.be.greaterThan(0);",
+              "});",
+              "pm.environment.set(\"createdPostId\", response.id);",
+              "pm.test(\"Environment variable matches response ID\", function () {",
+              "    pm.expect(",
+              "        Number(pm.environment.get(\"createdPostId\"))",
+              "    ).to.eql(response.id);",
               "});"
             ]
           }
